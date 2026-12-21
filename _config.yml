@@ -1,0 +1,14 @@
+# Les anciennes miniatures restent hors du site publié.
+exclude:
+  - assets/fiche-controverse.webp
+  - assets/fiche-lancement.webp
+  - assets/fiche-loi.webp
+  - assets/fiche-prevention.webp
+  - assets/fiche-prise-de-fonction.webp
+  - assets/fiche-territoires.webp
+  - assets/petit-controverse.webp
+  - assets/petit-lancement.webp
+  - assets/petit-loi.webp
+  - assets/petit-prevention.webp
+  - assets/petit-prise-de-fonction.webp
+  - assets/petit-territoires.webp

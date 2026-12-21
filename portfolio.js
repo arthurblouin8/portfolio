@@ -148,7 +148,7 @@
     if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
     e.preventDefault();showCase(-1,{move:true,route:'push',announce:true});
   });
-  all('.needs a.example,.toc a.entry').forEach(a=>listen(a,'click',e=>{
+  all('.needs a.example,.toc a.entry,.toc a.case-preview').forEach(a=>listen(a,'click',e=>{
     if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
     const n=locate(a.hash);
     if(n===-1)return;
@@ -511,7 +511,7 @@
   // L'index suit la lecture. Il n'intercepte ni le défilement ni les gestes tactiles.
   const mast=one('.mast'), progress=one('.reading'), hero=one('.cover');
   const portrait=one('.photo-frame img'), wheel=one('.orbit'), bioImage=one('.about figure img');
-  const list=entries, deck=one('.pile'), count=one('.page-count'), track=one('.sheet-track');
+  const list=entries, deck=one('.case-photos'), count=one('.page-count'), track=one('.photo-progress');
   const previews=list.map(row=>{
     const preview=one('.thumb',row).cloneNode(false);
     preview.removeAttribute('class');
@@ -519,30 +519,17 @@
     deck.append(preview);
     return preview;
   });
-  const quick=one('.quick-pdf');
-  // Le HTML autonome fournit des liens PDF natifs, même hors connexion.
-  if(typeof URL.createObjectURL==='function'){
-    for(const a of all('a.sheet[download]')){
-      if(!a.href.startsWith('data:application/pdf;base64,'))continue;
-      try{
-        const binary=atob(a.href.split(',')[1]);
-        const bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
-        a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-      }catch{ /* Le lien de données reste utilisable. */ }
-    }
-  }
+  const quick=one('.case-preview'), topic=one('.photo-topic');
   const bound=x=>Math.max(0,Math.min(x,1));
   let shown=-1, hover=-1, key=-1, lastY=-1, frame=0, ready=false;
   const setPage=i=>{
     if(i===shown || i<0 || i>=list.length)return;
-    const sheet=one('.sheet',stories[i]);
-    quick.href=sheet.href;
-    quick.download=sheet.download;
-    quick.setAttribute('aria-label',sheet.getAttribute('aria-label'));
-    const old=shown;
+    const story=stories[i];
+    quick.href=list[i].hash;
+    quick.setAttribute('aria-label','Lire le dossier — '+one('.entry-title',list[i]).textContent);
+    topic.textContent=one('.kicker',story).textContent;
     shown=i;
     previews.forEach((img,n)=>{
-      img.classList.toggle('previous',n===old);
       img.classList.toggle('front',n===i);
       list[n].classList.toggle('is-current',n===i);
     });
@@ -552,13 +539,15 @@
   setPage(0);
   list.forEach((row,i)=>{
     listen(row,'pointermove',ev=>{
-      if(ev.pointerType!=='mouse' || hover===i || narrow.matches)return;
+      if(ev.pointerType==='touch' || hover===i || narrow.matches)return;
       hover=i;key=-1;setPage(i);
     });
 
-    listen(row,'focus',()=>{key=i;setPage(i);});
+    listen(row,'focus',()=>{hover=-1;key=i;setPage(i);});
     listen(row,'blur',()=>{key=-1;requestDraw();});
   });
+  listen(quick,'focus',()=>{key=shown;});
+  listen(quick,'blur',()=>{key=-1;requestDraw();});
   const prepareReveals=()=>{
     if(!('IntersectionObserver' in window)||reduced.matches || ready)return;
     ready=true;
@@ -609,7 +598,7 @@
     const length=document.documentElement.scrollHeight-vh;
     const top=hero.getBoundingClientRect(), about=bioImage.parentElement.getBoundingClientRect();
     const area=chapters.hidden?null:chapters.getBoundingClientRect();
-    if(Math.abs(y-lastY)>1){hover=-1;if(key>=0&&!list[key].matches(':focus-visible'))key=-1;}
+    if(Math.abs(y-lastY)>1){hover=-1;if(key>=0&&!quick.matches(':focus-visible')&&!list[key].matches(':focus-visible'))key=-1;}
     lastY=y;
     let n=key>=0?key:hover;
     if(area && area.bottom>=0 && area.top<vh && n<0){
