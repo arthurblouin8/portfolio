@@ -133,21 +133,6 @@
     if(announce) one('#annonce').textContent=listed?'Tous les dossiers':('Dossier '+(n+1)+' sur '+stories.length+'. '+one('h3',stories[n]).textContent);
     if(move){work.tabIndex=-1;focus(work);go(work);}
   }
-  all('.promise a').forEach(link=>listen(link,'click',e=>{
-    if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
-    const i=locateNeed(link.hash);
-    if(i<0)return;
-    e.preventDefault();
-    if(at>=0)showCase(-1);
-    chosen=true;showPick(i);
-    if(location.hash!==link.hash){
-      try{history.pushState(null,'',link.hash);}catch{location.hash=link.hash;}
-    }
-    const mobile=narrow.matches;
-    const dest=mobile?needs[i]:one('#missions');
-    focus(mobile?one('summary',needs[i]):picks[i]);
-    go(dest);
-  }));
   const initial=locate(location.hash);
   showCase(initial);
   if(initial>=0)requestAnimationFrame(()=>go(work));
@@ -240,7 +225,7 @@
     legal.append(legalSection.firstElementChild);
     legalSection.replaceWith(legal);
     const openLegal=()=>{ if(!legal.open){ legal.showModal();legal.scrollTop=0; } };
-    listen(one('#open-legal'),'click',e=>{e.preventDefault();openLegal();});
+    all('a[href="#mentions"]').forEach(link=>listen(link,'click',e=>{e.preventDefault();openLegal();}));
     listen(one('.close',legal),'click',e=>{e.preventDefault();legal.close();});
     listen(legal,'close',()=>{
       if(location.hash==='#mentions'){
@@ -308,6 +293,68 @@
   }));
   listen(one('.close',dialog),'click',()=>dialog.close());
   listen(one('#back'),'click',()=>{edit();focus(request);});
+
+  // Le lien de réservation reste utilisable sans script. Le calendrier n'est
+  // chargé qu'après accord, pour une seule ouverture de la fenêtre.
+  const booking=one('#rendez-vous');
+  if(usableDialog){
+    const choice=one('#book-choice'), calendar=one('#book-calendar');
+    const frameBox=one('.book-frame'), reveal=one('#load-calendar');
+    const openBooking=()=>{
+      if(booking.open)return;
+      booking.showModal();
+      booking.scrollTop=0;
+      focus(one('#book-title'));
+    };
+    const resetBooking=()=>{
+      frameBox.replaceChildren();
+      calendar.hidden=true;
+      choice.hidden=false;
+      booking.classList.remove('show-calendar');
+      booking.scrollTop=0;
+    };
+    all('.booking').forEach(link=>{
+      link.setAttribute('aria-haspopup','dialog');
+      link.setAttribute('aria-controls',booking.id);
+      listen(link,'click',e=>{
+        if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
+        e.preventDefault();
+        openBooking();
+      });
+    });
+    listen(reveal,'click',()=>{
+      if(!calendar.hidden)return;
+      const frame=document.createElement('iframe');
+      frame.title='Créneaux disponibles avec Arthur Blouin sur Google Agenda';
+      frame.referrerPolicy='no-referrer';
+      frame.src=calendar.dataset.src;
+      choice.hidden=true;
+      calendar.hidden=false;
+      booking.classList.add('show-calendar');
+      booking.scrollTop=0;
+      frameBox.append(frame);
+      focus(frame);
+    });
+    listen(one('#unload-calendar'),'click',()=>{resetBooking();focus(reveal);});
+    listen(one('.close',booking),'click',()=>booking.close());
+    listen(one('#book-email'),'click',()=>{
+      booking.close();
+      one('#contact [data-request]').click();
+    });
+    listen(booking,'close',()=>{
+      resetBooking();
+      if(location.hash==='#rendez-vous'){
+        try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}
+      }
+    });
+    const syncBooking=()=>{
+      if(location.hash==='#rendez-vous')openBooking();
+      else if(booking.open)booking.close();
+    };
+    listen(window,'hashchange',syncBooking);
+    syncBooking();
+  }else booking.hidden=true;
+
   function error(field,text){
     field.setAttribute('aria-invalid',String(!!text));
     field.nextElementSibling.textContent=text;
@@ -517,9 +564,9 @@
     watch('.formats .label,.formats h2',65);watch('.formats-grid > div',85);watch('.faq details',44);
     watch('.contact-grid > div:first-child > :not(noscript)',58);watch('.direct',0,98);
     // Les liens directs dévoilent le début de la rubrique avant l'arrivée.
-    all('.mast a[href^="#"],.explore,.promise a,.cover-cta a[href^="#"],.needs a.example').forEach(anchor=>{
+    all('.mast a[href^="#"],.explore,.cover-cta a[href^="#"],.needs a.example').forEach(anchor=>{
       listen(anchor,'click',()=>{
-        const section=anchor.classList.contains('example')? work : anchor.closest('.promise')? one('#missions') : document.getElementById(anchor.hash.slice(1));
+        const section=anchor.classList.contains('example')? work : document.getElementById(anchor.hash.slice(1));
         if(!section || section===document.body)return;
         const limit=section.getBoundingClientRect().top + window.innerHeight * .74;
         all('.pre',section)

@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arthur Blouin | Conseil en communication et affaires publiques</title>
-  <meta name="description" content="Arthur Blouin, consultant indépendant à Paris. Stratégie de communication, relations presse, affaires publiques et communication de crise.">
+  <meta name="description" content="Arthur Blouin, consultant à Paris. Je conseille les organisations et leurs dirigeants en stratégie de communication, en influence et en affaires publiques.">
   <meta name="theme-color" content="#0C3C32">
+  <meta property="og:site_name" content="Arthur Blouin">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Arthur Blouin · Communication et affaires publiques">
@@ -20,10 +21,44 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image:alt" content="Arthur Blouin au micro, portrait en noir et blanc.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="portfolio.js"></script>
+  <link rel="stylesheet" href="style.css?v=20261221b">
+  <script defer src="portfolio.js?v=20261221b"></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Arthur Blouin","jobTitle":"Consultant indépendant en communication et affaires publiques","alumniOf":{"@type":"CollegeOrUniversity","name":"CELSA"},"sameAs":["https://fr.linkedin.com/in/arthur-blouin-652573188","https://www.malt.fr/profile/arthurblouin"],"url":"https://arthurblouin.fr/","image":"https://arthurblouin.fr/assets/partage.jpg"}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": "https://arthurblouin.fr/",
+        "name": "Arthur Blouin",
+        "inLanguage": "fr-FR",
+        "publisher": {
+          "@id": "https://arthurblouin.fr/#arthur-blouin"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Arthur Blouin",
+        "jobTitle": "Consultant indépendant en communication et affaires publiques",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "CELSA"
+        },
+        "sameAs": [
+          "https://fr.linkedin.com/in/arthur-blouin-652573188",
+          "https://www.malt.fr/profile/arthurblouin"
+        ],
+        "url": "https://arthurblouin.fr/",
+        "image": "https://arthurblouin.fr/assets/partage.jpg",
+        "@id": "https://arthurblouin.fr/#arthur-blouin",
+        "description": "Je conseille les organisations et leurs dirigeants en stratégie de communication, en influence et en affaires publiques.",
+        "workLocation": {
+          "@type": "City",
+          "name": "Paris"
+        }
+      }
+    ]
+  }
   </script>
 </head>
 <body id="accueil">
@@ -53,8 +88,8 @@
     <div class="intro">
       <p class="label">Consultant indépendant · Paris</p>
       <h1 id="identite"><span class="sr">Arthur Blouin</span><picture><source media="(max-width: 760px)" srcset="assets/signature.svg"><img src="assets/arthur-blouin.svg" width="305" height="172" alt=""></picture></h1>
-      <p class="promise">J’aide les dirigeants à <a href="#mission-strategie">annoncer une décision</a>, à <a href="#mission-crise">répondre à la presse</a> et à <a href="#mission-influence">défendre leurs projets auprès des élus</a>.</p>
-      <div class="cover-cta"><a class="btn invitation" data-topic="general" data-invite="oui" href="mailto:arthur_blouin@yahoo.fr?subject=Premier%20%C3%A9change&amp;body=Bonjour%20Arthur%2C%0D%0A%0D%0AAuriez-vous%20un%20cr%C3%A9neau%20de%2020%20minutes%20pour%20parler%20de%20mon%20projet%E2%80%AF%3F%0D%0A%0D%0ABien%20%C3%A0%20vous%2C" aria-label="M’écrire par e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>M’écrire</span></a><a href="#missions" class="under">Voir mes missions<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5"/></svg></a></div>
+      <p class="promise">Je conseille les organisations et leurs dirigeants en stratégie de communication, en influence et en affaires publiques.</p>
+      <div class="cover-cta"><a class="btn booking" href="https://calendar.app.google/pw2tQ3uL17KaBRNG7" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M7.5 2v6m9-6v6M3 10.5h18m-13 5 2.5 2.5L16 13"/></svg><span>Prendre rendez-vous</span></a><a href="#missions" class="under">Voir mes missions<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5"/></svg></a></div>
       <p class="micro">Premier échange gratuit de 20&#160;minutes.</p>
     </div>
   </section>
@@ -69,7 +104,6 @@
       <div class="mission-lead">
         <p class="label">Missions</p>
         <h2 id="titre-missions">Ce que vous pouvez me confier</h2>
-        <p class="audience">Je conseille les organisations et leurs dirigeants en stratégie de communication, en influence et en affaires publiques.</p>
         <div class="choices js" role="group" aria-label="Choisir une mission">
             <button type="button" class="pick" id="choix-direction" data-pick="direction" aria-controls="mission-direction" aria-pressed="true"><span>Préparer une décision stratégique</span><i aria-hidden="true"></i></button>
             <button type="button" class="pick" id="choix-crise" data-pick="crise" aria-controls="mission-crise" aria-pressed="false"><span>Répondre à la presse en cas de crise</span><i aria-hidden="true"></i></button>
@@ -374,8 +408,8 @@
         <div>
           <p class="label">Contact</p>
           <h2 id="titre-contact">Parlons de votre projet</h2>
-          <p id="premier-contact">Quelques lignes sur votre projet et votre échéance suffisent. Je vous proposerai un créneau par e-mail.</p>
-          <div class="actions"><a class="btn invitation" data-topic="general" data-invite="oui" href="mailto:arthur_blouin@yahoo.fr?subject=Premier%20%C3%A9change&amp;body=Bonjour%20Arthur%2C%0D%0A%0D%0AAuriez-vous%20un%20cr%C3%A9neau%20de%2020%20minutes%20pour%20parler%20de%20mon%20projet%E2%80%AF%3F%0D%0A%0D%0ABien%20%C3%A0%20vous%2C" aria-label="Demander un rendez-vous par e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>Demander un rendez-vous</span></a><button type="button" data-request="mission" class="under js">Détailler ma demande</button></div>
+          <p id="premier-contact">Choisissez un créneau pour me parler de votre projet. Vous recevrez le lien Google Meet par e-mail.</p>
+          <div class="actions"><a class="btn booking" href="https://calendar.app.google/pw2tQ3uL17KaBRNG7" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M7.5 2v6m9-6v6M3 10.5h18m-13 5 2.5 2.5L16 13"/></svg><span>Prendre rendez-vous</span></a><button type="button" data-request="mission" class="under js">Détailler ma demande</button></div>
           <p class="micro" id="rdv-info">Le premier échange est gratuit et dure 20&#160;minutes.</p>
         </div>
         <div class="direct">
@@ -419,6 +453,31 @@
     <p id="invite-status" class="hint" role="status"></p>
   </div>
 </dialog>
+<dialog id="rendez-vous" aria-labelledby="book-title">
+  <div class="book-shell">
+    <div class="book-intro">
+      <button class="close" type="button" aria-label="Fermer la réservation"></button>
+      <p class="label">Premier échange</p>
+      <h2 id="book-title" tabindex="-1">Prendre rendez-vous</h2>
+      <p class="book-details">20 minutes · Google Meet · Gratuit</p>
+    </div>
+    <div id="book-choice">
+      <p>Choisissez un horaire pour me parler de votre projet. Vous recevrez le lien de la visioconférence par e-mail.</p>
+      <p class="hint">En affichant les créneaux, vous acceptez le chargement de Google Agenda. Google reçoit alors votre adresse IP et peut utiliser des cookies. <a class="privacy" href="#mentions">Confidentialité</a></p>
+      <div class="book-options">
+        <button type="button" id="load-calendar" class="btn solid">Afficher les créneaux</button>
+        <button type="button" id="book-email" class="btn">M’écrire par e-mail</button>
+      </div>
+    </div>
+    <div id="book-calendar" hidden data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ24vsgkSJuTrwTnCoKxR2qk4JPqwfwW71eezLxbCQ3m50LjDQ1d6TTjxkhAQLI4iDha7EOJOxO7?gv=true">
+      <div class="book-frame"></div>
+      <div class="book-links">
+        <a href="https://calendar.app.google/pw2tQ3uL17KaBRNG7" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Agenda <span aria-hidden="true">↗</span></a>
+        <button type="button" id="unload-calendar">Masquer le calendrier</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 <dialog id="demande" aria-labelledby="dialog-title">
   <div class="pane">
     <button class="close" type="button" aria-label="Fermer"></button>
@@ -442,7 +501,7 @@
       <label><b id="when-label">Échéance</b> <span>(facultatif)</span><input name="quand" maxlength="160" placeholder="Date ou période souhaitée"></label>
       <label>Votre nom <span>(facultatif)</span><input name="nom" autocomplete="name" maxlength="80"></label>
       <div id="remplacer" hidden><p class="hint">Vous avez modifié le brouillon. Voulez-vous garder votre texte ou le remplacer&#8239;?</p><button type="button" class="under" id="garder">Garder mon texte</button></div>
-      <p class="hint">Vous pourrez modifier le brouillon avant de l’envoyer depuis votre messagerie.</p>
+      <p class="hint">Le brouillon reste sur votre appareil jusqu’à l’envoi depuis votre messagerie. <a class="privacy" href="#mentions">Confidentialité</a></p>
       <button class="btn solid" type="submit">Relire mon message</button>
     </form>
     <div id="review" hidden>
@@ -455,19 +514,32 @@
 </dialog>
 <section id="mentions" aria-labelledby="legal-title">
   <div class="pane legal">
-    <a href="#contact" class="close" aria-label="Fermer"></a>
-    <h2 id="legal-title">Mentions légales</h2>
+    <div class="legal-heading">
+      <a href="#contact" class="close" aria-label="Fermer les mentions légales"></a>
+      <h2 id="legal-title">Mentions légales</h2>
+    </div>
     <h3>Édition et direction de la publication</h3>
-    <p>Arthur Blouin, Paris, France<br><a href="mailto:arthur_blouin@yahoo.fr">arthur_blouin@yahoo.fr</a> · <a href="tel:+33637750046">06 37 75 00 46</a></p>
+    <p>Arthur Blouin, éditeur et directeur de la publication d’arthurblouin.fr<br>Paris, France<br><a href="mailto:arthur_blouin@yahoo.fr">arthur_blouin@yahoo.fr</a> · <a href="tel:+33637750046">06 37 75 00 46</a></p>
+    <p>Mon activité de conseil est en cours de création. Le premier échange est gratuit et sans engagement. Le site ne permet ni de commander ni de régler une prestation.</p>
     <h3>Hébergement</h3>
-    <p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. <a href="https://support.github.com/">Contacter GitHub</a>.</p>
+    <p>GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.<br><a href="tel:+14154486673">+1 415 448 6673</a> · <a href="https://support.github.com/">Contacter GitHub</a>.</p>
     <h3>Images et réalisations</h3>
     <p>Les portraits ont été générés à partir de photographies personnelles d’Arthur Blouin. Les images d’ambiance sont des illustrations générées par IA. Les fiches de méthode illustrent les missions décrites. Les dossiers ont été anonymisés.</p>
-    <h3>Confidentialité</h3>
-    <p>Ce site ne dépose aucun cookie et n’intègre aucun outil de mesure d’audience. Le formulaire prépare un brouillon sur votre appareil. Vous pouvez l’envoyer depuis votre messagerie ou le copier.</p>
-    <p>Si vous m’écrivez, j’utilise vos coordonnées et le contenu du message pour répondre à votre demande et préparer, le cas échéant, une proposition. Évitez les pièces confidentielles lors de ce premier échange.</p>
-    <p>GitHub enregistre votre adresse IP pour assurer la sécurité de son service. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Consulter la politique de confidentialité de GitHub</a>.</p>
-    <p>Pour toute question ou pour exercer vos droits sur vos données, écrivez à <a class="under" href="mailto:arthur_blouin@yahoo.fr">arthur_blouin@yahoo.fr</a>. Vous pouvez également vous adresser à la <a class="under" href="https://www.cnil.fr/">CNIL</a>.</p>
+    <h3>Données personnelles</h3>
+    <p>Je suis responsable du traitement de vos données pour les demandes de contact et les rendez-vous.</p>
+    <p><strong>Par e-mail ou téléphone.</strong> J’utilise vos coordonnées et les informations que vous me communiquez pour vous répondre. Seul le texte de la demande est nécessaire pour préparer un brouillon sur le site. Le sujet, le nom et l’échéance sont facultatifs. Vous choisissez ensuite d’envoyer le message depuis votre messagerie.</p>
+    <p><strong>Pour un rendez-vous.</strong> Google Agenda demande votre prénom, votre nom et votre adresse e-mail pour réserver le créneau choisi, vous envoyer la confirmation et vous transmettre le lien Google Meet. Les visiteurs voient les créneaux disponibles. Les détails de mon agenda restent privés.</p>
+    <p>Si vous envisagez une mission pour votre propre compte, je traite votre demande pour préparer un éventuel contrat à votre initiative. Dans les autres cas, notamment si vous représentez une organisation, je m’appuie sur mon intérêt légitime à répondre aux demandes reçues et à organiser nos échanges.</p>
+    <h3>Navigation et cookies</h3>
+    <p>Je n’utilise aucun outil publicitaire ou de mesure d’audience sur ce site. GitHub enregistre votre adresse IP pour assurer la sécurité de son service.</p>
+    <p>Le calendrier intégré se charge uniquement avec votre accord, quand vous choisissez « Afficher les créneaux ». Google reçoit alors des informations de connexion, dont votre adresse IP, et peut utiliser des cookies. Vous pouvez retirer cet accord en masquant le calendrier ou en fermant la fenêtre. Vous pouvez aussi me joindre par e-mail ou par téléphone.</p>
+    <h3>Accès aux données et conservation</h3>
+    <p>Je reçois vos demandes. Selon le moyen de contact choisi, Yahoo Mail traite les e-mails et Google fournit les services Agenda et Meet. Ces prestataires et GitHub peuvent traiter des données hors de l’Espace économique européen. Leurs politiques détaillent les garanties applicables aux transferts internationaux.</p>
+    <p><a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Google</a> · <a href="https://legal.yahoo.com/ie/fr/yahoo/privacy/index.html" target="_blank" rel="noopener noreferrer">Yahoo</a></p>
+    <p>Je conserve les messages, vos coordonnées et les informations de rendez-vous le temps de répondre à votre demande et d’en assurer le suivi. Si vous me confiez une mission, je garde les informations utiles pendant notre collaboration, puis uniquement les pièces nécessaires à mes obligations légales ou à la défense de mes droits pendant les délais applicables.</p>
+    <h3>Vos droits</h3>
+    <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement. Selon votre situation, vous pouvez aussi vous opposer au traitement, demander la portabilité de vos données ou retirer votre consentement à tout moment.</p>
+    <p>Pour exercer ces droits, écrivez-moi à <a href="mailto:arthur_blouin@yahoo.fr">arthur_blouin@yahoo.fr</a>. Vous pouvez également <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">adresser une réclamation à la CNIL</a>.</p>
   </div>
 </section>
 </body>

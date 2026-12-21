@@ -788,11 +788,7 @@ section#mentions:not(:target){display:none}
 #brief label textarea{min-height:7.6rem}
 @media print{.case-tools{display:none!important}}
 
-/* Le texte de la couverture sert aussi de navigation. */
-.cover .promise{max-width:31ch;text-wrap:pretty;line-height:1.36}
-.promise a{color:inherit;text-decoration-line:underline;text-decoration-color:rgba(204,180,164,.69);text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-skip-ink:auto;transition:color .22s ease,text-decoration-color .22s ease}
-.promise a:focus-visible{color:var(--papier);text-decoration-color:currentColor;outline-offset:3px}
-@media (hover:hover){.promise a:hover{color:var(--taupe);text-decoration-color:currentColor}}
+.cover .promise{max-width:31ch;text-wrap:balance;line-height:1.36}
 @media(max-width:760px){.cover .promise{max-width:33ch;line-height:1.4}}
 #mail-help{max-height:calc(100dvh - 2.8rem);overflow:auto;overscroll-behavior:contain}
 #see-invite{display:flex;min-height:44px;margin-top:.24rem}
@@ -817,4 +813,70 @@ section#mentions:not(:target){display:none}
  #invite-draft .to-line{display:block}
  #invite-to{display:block;font-size:1.1rem}
 }
-@media(prefers-reduced-motion:reduce){.promise a{transition:none}}
+
+
+/* Premier échange */
+.cover-cta{column-gap:clamp(.8rem,1.65vw,2rem)}
+.cover-cta .booking{padding-inline:1.06em;gap:.65em}
+.booking span{white-space:nowrap}
+#rendez-vous{--inset:clamp(1.3rem,4vw,2.7rem);width:min(36rem,94vw);max-height:94vh;max-height:94dvh}
+.book-shell{position:relative;font-size:1.055rem;line-height:1.5}
+.book-intro{padding:var(--inset) var(--inset) 0}
+.book-intro .label{padding-right:2.2rem;font-size:.8rem}
+#book-title{font-size:clamp(1.82rem,4.7vw,2.65rem);margin-block:1.6rem .58rem;outline:none}
+.book-details{font-size:1rem;font-weight:500;letter-spacing:-.02em;color:var(--chocolat)}
+#book-choice{padding:1.1rem var(--inset) var(--inset)}
+#book-choice .hint{border-top:1px solid var(--hair);padding-top:1.1rem;margin-top:1.3rem;line-height:1.5}
+.book-options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.5rem}
+.book-options .btn{padding:.75rem .4rem;width:100%;border:1px solid var(--foret);font-size:1rem;text-align:center}
+.book-options .btn:focus-visible{outline-color:var(--foret)}
+#rendez-vous.show-calendar{width:min(67rem,96vw);height:min(94vh,53rem);height:min(94dvh,53rem);overflow:hidden}
+.show-calendar .book-shell,#book-calendar{display:flex;flex-direction:column;height:100%;min-height:0}
+.show-calendar .book-intro{display:flex;align-items:center;gap:1.25rem;padding:1rem 4.5rem 1rem 1.5rem;border-bottom:1px solid var(--hair)}
+.show-calendar .label{display:none}
+.show-calendar #book-title{font-size:1.42rem;margin:0}
+.show-calendar .close{top:.4rem;right:.7rem}
+.show-calendar .book-details{font-size:.94rem}
+.book-frame{flex:1;min-height:0;background:white}
+.book-frame iframe{width:100%;height:100%;display:block;border:none}
+.book-links{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.1rem 1.5rem;border-top:1px solid var(--hair);font-size:.92rem;line-height:1.32}
+.book-links>*{display:flex;align-items:center;gap:.3em;min-height:44px}
+.book-links button{text-align:right}
+.privacy,.legal a:not(.close),.book-links>*{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.legal{padding-top:0;line-height:1.55}
+.legal-heading{position:sticky;top:0;padding:1.5rem 0 1rem;background:var(--papier);border-bottom:1px solid var(--hair);z-index:1}
+.legal-heading .close{top:50%;right:-.5rem;transform:translateY(-50%)}
+.legal-heading h2{margin:0;font-size:clamp(1.7rem,4vw,2.45rem)}
+.legal h3{margin-top:1.8rem;line-height:1.2}
+.legal strong{font-weight:600}
+@media(max-width:760px){
+ #rendez-vous,#rendez-vous.show-calendar{width:100%}
+ #rendez-vous.show-calendar{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh}
+ .show-calendar .book-intro{display:block;padding:.76rem 3.2rem .76rem 1rem}
+ .show-calendar #book-title{font-size:1.22rem}
+ .show-calendar .book-details{font-size:.84rem;margin-top:.17rem}
+ .show-calendar .close{top:.56rem;right:.4rem}
+ .book-links{font-size:.84rem;padding:.26rem 1rem max(.26rem,env(safe-area-inset-bottom))}
+ #book-choice{padding-bottom:max(1.6rem,env(safe-area-inset-bottom))}
+}
+@media(max-width:470px){
+ .book-options{grid-template-columns:1fr;gap:.6rem}
+ .book-options .btn{min-height:3rem}
+}
+@media(max-width:420px),(min-width:761px) and (max-width:1040px){
+ .cover-cta .booking{font-size:.95rem;gap:.45rem;padding-inline:.8rem}
+ .cover-cta .under{font-size:.95rem}
+ .cover-cta{column-gap:1rem}
+}
+@media(max-width:372px),(min-width:761px) and (max-width:883px){
+ .cover-cta .booking svg{display:none}
+}
+@media(max-width:340px),(min-width:761px) and (max-width:816px){
+ .cover-cta .booking,.cover-cta .under{font-size:.9rem}
+ .cover-cta{column-gap:.7rem}
+}
+@media(max-height:480px){
+ .show-calendar .book-details{display:none}
+ .show-calendar .book-intro{padding-block:.8rem}
+ .show-calendar .close{top:.12rem}
+}
