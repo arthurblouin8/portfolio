@@ -97,6 +97,36 @@
   const chapters=one('.toc'), toggle=one('.index-toggle'), pager=one('.pager'), endcase=one('.endcase');
   const locate=hash=>stories.findIndex(s=>'#'+s.id===hash);
   const entries=all('.entries .entry');
+  // Les pages plus anciennes ont encore un aperçu partagé et des vignettes sans cadre.
+  const note=one('.disclaimer',work);
+  if(note?.textContent.startsWith('Les missions sont anonymisées. ')){
+    note.textContent='Les missions sont anonymisées.';
+  }
+  const legacy=one('.showcase',chapters);
+  if(entries.length && getComputedStyle(entries[0]).display==='grid'){
+    const sheet=one('link[rel="stylesheet"][href^="style.css"]');
+    if(sheet)sheet.href='./style.9a185c773d03.css';
+  }
+  if(legacy && entries.length){
+    legacy.hidden=true;
+    for(const entry of entries){
+      const image=one(':scope > img.thumb',entry);
+      if(!image)continue;
+      const frame=document.createElement('span');
+      frame.className='entry-photo';
+      image.replaceWith(frame);
+      frame.append(image);
+      const story=stories[locate(entry.hash)];
+      const label=story && one('.kicker',story);
+      const body=one('.entry-body',entry);
+      if(label && body && !one('.entry-topic',body)){
+        const topic=document.createElement('span');
+        topic.className='entry-topic';
+        topic.textContent=label.textContent;
+        body.prepend(topic);
+      }
+    }
+  }
   const caseTools=one('.case-tools'), share=one('#share-case'), copied=one('#share-status'), address=one('#case-url');
   const webPage=['https:','http:'].includes(location.protocol);
   let at=-1;
