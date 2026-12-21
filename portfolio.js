@@ -335,12 +335,12 @@
       if(modified(e)||!calendar.hidden)return;
       e.preventDefault();
       selectedFormat=link;
-      const provider='Google Agenda';
+      const provider='Cal.com';
       title.textContent=one('strong',link).textContent;
-      extra.textContent='20 minutes · Google Meet · Gratuit';
+      extra.textContent=link.dataset.details;
       extra.hidden=false;
       openOutside.href=link.href;
-      openOutside.textContent='Ouvrir dans '+provider+' ↗';
+      openOutside.textContent='Ouvrir sur '+provider+' ↗';
       const frame=document.createElement('iframe');
       frame.title=title.textContent+' avec Arthur Blouin sur '+provider;
       frame.referrerPolicy='no-referrer';
@@ -414,27 +414,12 @@
       body.value=draft?.body??params.get('body')??'';
       sync();closeHelp();
       instant.hidden=false;
-      const hour=trigger.id==='book-hour';
-      instant.classList.toggle('hour-draft',hour);
-      one('#invite-title').textContent=hour?'Rendez-vous de travail':'Votre message';
-      one('.hint',instant).textContent=hour?
-        'Complétez le message et envoyez-le depuis votre messagerie. Le rendez-vous sera fixé après ma confirmation par e-mail.':
-        'Vous pouvez modifier le texte avant de le copier dans votre messagerie.';
       instant.showModal();instant.scrollTop=0;focus(one('#invite-title'));
     };
     listen(previewButton,'click',()=>showDraft(source));
-    const hourLink=one('#book-hour');
-    hourLink.setAttribute('aria-haspopup','dialog');
-    hourLink.setAttribute('aria-controls',instant.id);
-    listen(hourLink,'click',e=>{
-      if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
-      e.preventDefault();
-      showDraft(hourLink);
-    });
     listen(one('.close',instant),'click',()=>instant.close());
     listen(instant,'close',()=>{
       instant.hidden=true;
-      instant.classList.remove('hour-draft');
       original='';feedback.textContent='';
       if(trigger && !trigger.closest('[hidden]'))focus(trigger);
       trigger=null;

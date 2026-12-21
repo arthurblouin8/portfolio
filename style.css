@@ -908,10 +908,7 @@ section#rendez-vous:not(:target){display:none}
 @media(prefers-reduced-motion:reduce){.format-action svg{transition:none}}
 
 .intro .micro,.contact #rdv-info{max-width:37ch;text-wrap:balance}
-#invite-draft.hour-draft .pane{padding-block:1.55rem;gap:.82rem}
-#invite-draft.hour-draft .actions{flex-direction:row-reverse;justify-content:flex-end}
-#invite-draft.hour-draft #open-invite{background:var(--foret);color:var(--papier);padding:.75rem 1rem;min-height:44px}
-#invite-draft.hour-draft #open-invite:hover{background:var(--chocolat)}
-#invite-draft.hour-draft #copy-invite{padding:.35rem 0;text-decoration:underline;text-underline-offset:.35rem;background:none;color:var(--foret)}
-#invite-draft.hour-draft #invite-status:empty{display:none}
-@media(max-width:420px){#invite-draft.hour-draft .actions{gap:.6rem 1rem}}
+@media(max-width:480px){
+ .book-format .format-heading{flex-wrap:wrap;gap:.22rem .75rem}
+ #rendez-vous.show-calendar .book-details{white-space:normal}
+}

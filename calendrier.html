@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Rendez-vous avec Arthur Blouin</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body,#calendar{width:100%;height:100%;margin:0}
+    body{color:#0c3c32;font:1rem/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff}
+    #calendar{overflow:auto;position:relative;overscroll-behavior:contain}
+    #calendar iframe{display:block;width:100%;border:0}
+    #status{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:1.5rem;margin:0;gap:1rem;background:#fff}
+    #status[hidden]{display:none}
+    #status::before{content:"";width:1.6rem;height:1.6rem;border:2px solid #ccb4a4;border-top-color:#0c3c32;border-radius:50%;animation:turn .85s linear infinite}
+    #status.error::before{display:none}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){#status::before{animation:none}}
+    a{color:inherit;text-underline-offset:.2em}
+  </style>
+</head>
+<body>
+  <main id="calendar" aria-label="Calendrier de réservation"></main>
+  <p id="status" role="status">Recherche des créneaux disponibles…</p>
+  <script>
+    // L'intégration vit uniquement dans ce document, créé au clic puis retiré à la fermeture.
+    const short = location.hash === '#20';
+    const slug = short ? 'premier-echange' : 'rendez-vous-de-travail';
+    const bookingPath = 'arthurblouin/' + slug;
+    const statusBox = document.getElementById('status');
+    function unavailable(){
+      if (statusBox.hidden) return;
+      statusBox.classList.add('error');
+      const fallback = document.createElement('a');
+      fallback.href = 'https://cal.com/' + bookingPath;
+      fallback.target = '_blank';
+      fallback.rel = 'noopener noreferrer';
+      fallback.textContent = 'Voir les créneaux sur Cal.com ↗';
+      statusBox.replaceChildren('Le calendrier ne s’affiche pas.', fallback);
+    }
+    function ready(){
+      clearTimeout(slow);
+      statusBox.hidden = true;
+      const frame = document.querySelector('#calendar iframe');
+      if(frame)frame.title = short ? 'Premier échange gratuit de 20 minutes' : 'Rendez-vous de travail d’une heure';
+    }
+    const slow = setTimeout(unavailable, 14000);
+    function loadCalendar(){
+      // File de commandes standard du module Cal.com, sans transmission des paramètres de la page.
+      function queue(){
+        const push = function(){ push.q.push(arguments); };
+        push.q = [];
+        return push;
+      }
+      const root = window.Cal = queue();
+      const book = queue();
+      root.ns = { [slug]:book };
+      root.loaded = true;
+      root.config = {forwardQueryParams:false};
+      book('init', slug, {origin:'https://app.cal.com'});
+      root.q.push(['initNamespace',slug]);
+      book('on', {action:'linkReady', callback:ready});
+      book('on', {action:'linkFailed', callback:unavailable});
+      book('inline', {
+        elementOrSelector:'#calendar', calLink:bookingPath,
+        config:{layout:'month_view',useSlotsViewOnSmallScreen:'true',theme:'light'}
+      });
+      book('ui', {hideEventTypeDetails:false,layout:'month_view',theme:'light',
+        cssVarsPerTheme:{light:{'cal-brand':'#0c3c32'}}});
+      const script = document.createElement('script');
+      script.src = 'https://app.cal.com/embed/embed.js';
+      script.onerror = unavailable;
+      document.head.appendChild(script);
+    }
+    if (['#20','#60'].includes(location.hash)) loadCalendar();
+    else {
+      clearTimeout(slow);
+      statusBox.classList.add('error');
+      statusBox.innerHTML = '<a href="./#rendez-vous" target="_top">Choisir une durée de rendez-vous</a>';
+    }
+  </script>
+</body>
+</html>
