@@ -294,49 +294,70 @@
   listen(one('.close',dialog),'click',()=>dialog.close());
   listen(one('#back'),'click',()=>{edit();focus(request);});
 
-  // Le lien de réservation reste utilisable sans script. Le calendrier n'est
-  // chargé qu'après accord, pour une seule ouverture de la fenêtre.
-  const booking=one('#rendez-vous');
+  // Liens directs sans JavaScript, réservation intégrée après choix explicite.
+  const bookingSection=one('#rendez-vous'),booking=document.createElement('dialog');
   if(usableDialog){
-    const choice=one('#book-choice'), calendar=one('#book-calendar');
-    const frameBox=one('.book-frame'), reveal=one('#load-calendar');
+    booking.id=bookingSection.id;
+    booking.setAttribute('aria-labelledby','book-title');
+    booking.append(bookingSection.firstElementChild);
+    bookingSection.replaceWith(booking);
+    const choice=one('#book-choice'),calendar=one('#book-calendar');
+    const frameBox=one('.book-frame'),title=one('#book-title'),extra=one('.book-details');
+    const openOutside=one('#open-calendar');
+    let selectedFormat=null;
+    const modified=e=>e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0;
     const openBooking=()=>{
       if(booking.open)return;
       booking.showModal();
       booking.scrollTop=0;
-      focus(one('#book-title'));
+      focus(title);
     };
     const resetBooking=()=>{
       frameBox.replaceChildren();
       calendar.hidden=true;
       choice.hidden=false;
       booking.classList.remove('show-calendar');
+      title.textContent='Prendre rendez-vous';
+      extra.textContent='';
+      extra.hidden=true;
       booking.scrollTop=0;
     };
     all('.booking').forEach(link=>{
       link.setAttribute('aria-haspopup','dialog');
       link.setAttribute('aria-controls',booking.id);
       listen(link,'click',e=>{
-        if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
+        if(modified(e))return;
         e.preventDefault();
         openBooking();
       });
     });
-    listen(reveal,'click',()=>{
-      if(!calendar.hidden)return;
+    all('.book-format[data-src]').forEach(link=>listen(link,'click',e=>{
+      if(modified(e)||!calendar.hidden)return;
+      e.preventDefault();
+      selectedFormat=link;
+      const provider='Google Agenda';
+      title.textContent=one('strong',link).textContent;
+      extra.textContent='20 minutes · Google Meet · Gratuit';
+      extra.hidden=false;
+      openOutside.href=link.href;
+      openOutside.textContent='Ouvrir dans '+provider+' ↗';
       const frame=document.createElement('iframe');
-      frame.title='Créneaux disponibles avec Arthur Blouin sur Google Agenda';
+      frame.title=title.textContent+' avec Arthur Blouin sur '+provider;
       frame.referrerPolicy='no-referrer';
-      frame.src=calendar.dataset.src;
+      frame.src=link.dataset.src;
       choice.hidden=true;
       calendar.hidden=false;
       booking.classList.add('show-calendar');
       booking.scrollTop=0;
       frameBox.append(frame);
       focus(frame);
+    }));
+    listen(one('#unload-calendar'),'click',()=>{
+      resetBooking();
+      focus(selectedFormat);
     });
-    listen(one('#unload-calendar'),'click',()=>{resetBooking();focus(reveal);});
-    listen(one('.close',booking),'click',()=>booking.close());
+    listen(booking,'click',e=>{if(e.target===booking)booking.close();});
+    listen(one('.close',booking),'click',e=>{e.preventDefault();booking.close();});
     listen(one('#book-email'),'click',()=>{
       booking.close();
       one('#contact [data-request]').click();
@@ -353,7 +374,7 @@
     };
     listen(window,'hashchange',syncBooking);
     syncBooking();
-  }else booking.hidden=true;
+  }
 
   function error(field,text){
     field.setAttribute('aria-invalid',String(!!text));
@@ -384,20 +405,36 @@
         'Pour ce message long, copiez le texte dans votre messagerie.':'';
     };
     listen(topic,'input',sync);listen(body,'input',sync);
-    listen(previewButton,'click',()=>{
-      if(!source || instant.open || !source.href.startsWith('mailto:'))return;
-      trigger=source;original=trigger.href;
+    const showDraft=link=>{
+      if(!link || instant.open || !link.href.startsWith('mailto:'))return;
+      trigger=link;original=trigger.href;
       const params=new URL(original).searchParams;
       const draft=drafts.get(original);
       topic.value=draft?.topic??params.get('subject')??'';
       body.value=draft?.body??params.get('body')??'';
       sync();closeHelp();
       instant.hidden=false;
+      const hour=trigger.id==='book-hour';
+      instant.classList.toggle('hour-draft',hour);
+      one('#invite-title').textContent=hour?'Rendez-vous de travail':'Votre message';
+      one('.hint',instant).textContent=hour?
+        'Complétez le message et envoyez-le depuis votre messagerie. Le rendez-vous sera fixé après ma confirmation par e-mail.':
+        'Vous pouvez modifier le texte avant de le copier dans votre messagerie.';
       instant.showModal();instant.scrollTop=0;focus(one('#invite-title'));
+    };
+    listen(previewButton,'click',()=>showDraft(source));
+    const hourLink=one('#book-hour');
+    hourLink.setAttribute('aria-haspopup','dialog');
+    hourLink.setAttribute('aria-controls',instant.id);
+    listen(hourLink,'click',e=>{
+      if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
+      e.preventDefault();
+      showDraft(hourLink);
     });
     listen(one('.close',instant),'click',()=>instant.close());
     listen(instant,'close',()=>{
       instant.hidden=true;
+      instant.classList.remove('hour-draft');
       original='';feedback.textContent='';
       if(trigger && !trigger.closest('[hidden]'))focus(trigger);
       trigger=null;
