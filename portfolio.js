@@ -141,19 +141,24 @@
     showCase(-1,{route:'replace',announce:true});
     if(!row){focus(work);go(work);return;}
     focus(row);
-    row.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+    row.scrollIntoView({block:'center',behavior:'instant'});
   }
   listen(toggle,'click',openIndex);
   listen(one('a[href="#realisations"]',bar),'click',e=>{
     if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
     e.preventDefault();showCase(-1,{move:true,route:'push',announce:true});
   });
-  all('.needs a.example,.toc a.entry,.toc a.case-preview').forEach(a=>listen(a,'click',e=>{
+  all('.needs a.example,.toc a.entry').forEach(a=>listen(a,'click',e=>{
     if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)return;
     const n=locate(a.hash);
     if(n===-1)return;
     e.preventDefault();
-    showCase(n,{move:true,route:'push',announce:true});
+    const fromList=chapters.contains(a);
+    showCase(n,{move:!fromList,route:'push',announce:true});
+    if(fromList){
+      work.tabIndex=-1;focus(work);
+      work.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }));
   function cycle(step,move) {
     if(at<0)return;
@@ -511,43 +516,18 @@
   // L'index suit la lecture. Il n'intercepte ni le défilement ni les gestes tactiles.
   const mast=one('.mast'), progress=one('.reading'), hero=one('.cover');
   const portrait=one('.photo-frame img'), wheel=one('.orbit'), bioImage=one('.about figure img');
-  const list=entries, deck=one('.case-photos'), count=one('.page-count'), track=one('.photo-progress');
-  const previews=list.map(row=>{
-    const preview=one('.thumb',row).cloneNode(false);
-    preview.removeAttribute('class');
-    preview.loading='lazy';
-    deck.append(preview);
-    return preview;
-  });
-  const quick=one('.case-preview'), topic=one('.photo-topic');
   const bound=x=>Math.max(0,Math.min(x,1));
-  let shown=-1, hover=-1, key=-1, lastY=-1, frame=0, ready=false;
-  const setPage=i=>{
-    if(i===shown || i<0 || i>=list.length)return;
-    const story=stories[i];
-    quick.href=list[i].hash;
-    quick.setAttribute('aria-label','Lire le dossier — '+one('.entry-title',list[i]).textContent);
-    topic.textContent=one('.kicker',story).textContent;
-    shown=i;
-    previews.forEach((img,n)=>{
-      img.classList.toggle('front',n===i);
-      list[n].classList.toggle('is-current',n===i);
-    });
-    count.textContent=String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
-    track.style.setProperty('--part',(i+1)/list.length);
-  };
-  setPage(0);
-  list.forEach((row,i)=>{
-    listen(row,'pointermove',ev=>{
-      if(ev.pointerType==='touch' || hover===i || narrow.matches)return;
-      hover=i;key=-1;setPage(i);
-    });
+  let frame=0, ready=false;
 
-    listen(row,'focus',()=>{hover=-1;key=i;setPage(i);});
-    listen(row,'blur',()=>{key=-1;requestDraw();});
-  });
-  listen(quick,'focus',()=>{key=shown;});
-  listen(quick,'blur',()=>{key=-1;requestDraw();});
+  // Présenter chaque photo quand elle entre à l’écran, sans bloquer le défilement.
+  if ('IntersectionObserver' in window) {
+    const photoObserver=new IntersectionObserver(changes=>{
+      for (const {target,isIntersecting} of changes) {
+        target.classList.toggle('in-view',isIntersecting);
+      }
+    },{rootMargin:'0px 0px -3% 0px',threshold:0});
+    entries.forEach(row=>photoObserver.observe(row));
+  }
   const prepareReveals=()=>{
     if(!('IntersectionObserver' in window)||reduced.matches || ready)return;
     ready=true;
@@ -569,7 +549,7 @@
     watch('.refs h2');watch('.refs li',31);
     watch('.mission-lead > :is(.label,h2,.audience)',58);
     watch('.choices .pick',38);watch('.scene');watch('.needs details',34);
-    watch('.workbar');watch('.showcase');watch('.entry');watch('.disclaimer');
+    watch('.workbar');watch('.disclaimer');
     watch('.bio :is(.label,h2),.bio > p:not(.label),.bio > details,.bio > a',36);
     watch('.about figure');
     watch('.formats .label,.formats h2',65);watch('.formats-grid > div',85);watch('.faq details',44);
@@ -597,24 +577,8 @@
     const y=window.scrollY, vh=window.innerHeight, mobile=narrow.matches;
     const length=document.documentElement.scrollHeight-vh;
     const top=hero.getBoundingClientRect(), about=bioImage.parentElement.getBoundingClientRect();
-    const area=chapters.hidden?null:chapters.getBoundingClientRect();
-    if(Math.abs(y-lastY)>1){hover=-1;if(key>=0&&!quick.matches(':focus-visible')&&!list[key].matches(':focus-visible'))key=-1;}
-    lastY=y;
-    let n=key>=0?key:hover;
-    if(area && area.bottom>=0 && area.top<vh && n<0){
-      const target=mobile ? vh*.5 : Math.min(vh*.46,Math.max(vh*.42,area.top+90));
-      const first=(!mobile && work.getBoundingClientRect().top>1);
-      let distance=Infinity;
-      for(let i=0;i<list.length;i++){
-        const r=list[i].getBoundingClientRect();
-        const d=Math.abs((r.top+r.bottom)*.5-target);
-        if(d<distance){distance=d;n=i;}
-      }
-      if(first)n=0;
-    }
     setNav(activeSection(vh));
     mast.classList.toggle('condensed',y>60);
-    if(n>=0)setPage(n);
     if(reduced.matches)return;
     progress.style.transform='scaleX('+bound(y/Math.max(1,length)).toFixed(5)+')';
     const scroll=bound(y/Math.max(1,top.height));
