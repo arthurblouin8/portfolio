@@ -22,6 +22,18 @@
   <meta property="og:image:alt" content="Arthur Blouin au micro, portrait en noir et blanc.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.59f79b503b67.css">
+  <style>
+    /* La photo suit le volet ouvert lorsque la scène commune est masquée. */
+    #missions .scene{aspect-ratio:2.4}
+    #missions .scene img{object-position:center}
+    .mission-photo{display:none;width:100%;aspect-ratio:2.4;object-fit:cover;margin:0 0 1.15rem}
+    #missions [data-scene="pupitre"],[data-picture="pupitre"] .mission-photo{object-position:50% 24%}
+    @media screen and (min-width:761px){
+      html:not(.sans-js) #missions details{scroll-margin-top:calc(var(--page) * .52 / 2.4 + 2rem)}
+      .sans-js #missions details[open] .mission-photo{display:block}
+    }
+    @media screen and (max-width:760px){#missions details[open] .mission-photo{display:block}}
+  </style>
   <script defer src="portfolio.cce9e7d8347a.js"></script>
   <script type="application/ld+json">
   {
@@ -115,16 +127,18 @@
       </div>
       <div class="feature" aria-live="polite">
         <div class="scene" aria-hidden="true">
-          <img data-scene="preparation" class="on" src="assets/preparation.webp" width="1100" height="734" alt="" loading="lazy">
-          <img data-scene="institution" src="assets/institution.webp" width="1100" height="734" alt="" loading="lazy">
-          <img data-scene="dossiers" src="assets/dossiers.webp" width="1100" height="734" alt="" loading="lazy">
-          <img data-scene="tribune" src="assets/tribune.webp" width="1100" height="734" alt="" loading="lazy">
-          <img data-scene="deliberation" src="assets/deliberation.webp" width="1100" height="734" alt="" loading="lazy">
+          <img data-scene="comite" class="on" src="assets/mission-comite-direction.webp" width="1440" height="600" alt="" loading="lazy" decoding="async">
+          <img data-scene="presse-crise" src="assets/mission-presse-crise.webp" width="1440" height="600" alt="" loading="lazy" decoding="async">
+          <img data-scene="dossiers" src="assets/dossiers.webp" width="1100" height="734" alt="" loading="lazy" decoding="async">
+          <img data-scene="institution" src="assets/institution.webp" width="1100" height="734" alt="" loading="lazy" decoding="async">
+          <img data-scene="pupitre" src="assets/mission-pupitre.webp" width="1440" height="960" alt="" loading="lazy" decoding="async">
+          <img data-scene="diffusion" src="assets/mission-plan-diffusion.webp" width="1440" height="600" alt="" loading="lazy" decoding="async">
         </div>
         <div class="needs">
-          <details name="missions" data-picture="preparation" id="mission-direction" data-key="direction">
+          <details name="missions" data-picture="comite" id="mission-direction" data-key="direction">
             <summary>Préparer une décision stratégique</summary>
             <div class="answer">
+              <img class="mission-photo" src="assets/mission-comite-direction.webp" width="1440" height="600" alt="" loading="lazy" decoding="async">
               <p class="kicker">Conseil aux dirigeants</p>
               <h3>Présenter un projet au comité de direction</h3>
               <p>Votre équipe propose de tester un nouveau service dans quelques villes. La direction envisage un lancement national. Nous examinons les délais, le budget et les effectifs nécessaires dans chaque cas.</p>
@@ -133,9 +147,10 @@
               <a class="example" href="partenariats-departements.html">Exemple · Les premiers départements à contacter</a>
             </div>
           </details>
-          <details name="missions" data-picture="deliberation" id="mission-crise" data-key="crise">
+          <details name="missions" data-picture="presse-crise" id="mission-crise" data-key="crise">
             <summary>Répondre à la presse en cas de crise</summary>
             <div class="answer">
+              <img class="mission-photo" src="assets/mission-presse-crise.webp" width="1440" height="600" alt="" loading="lazy" decoding="async">
               <p class="kicker">Communication de crise</p>
               <h3>Un journaliste attend votre réponse avant ce soir</h3>
               <p>Je vérifie les faits avec vos équipes et relis ce qui a déjà été publié. Je vous dis si une réponse au journaliste suffit ou s’il vaut mieux publier un communiqué.</p>
@@ -147,6 +162,7 @@
           <details name="missions" data-picture="dossiers" id="mission-strategie" data-key="strategie">
             <summary>Annoncer un changement</summary>
             <div class="answer">
+              <img class="mission-photo" src="assets/dossiers.webp" width="1100" height="734" alt="" loading="lazy" decoding="async">
               <p class="kicker">Stratégie de communication et de marque</p>
               <h3>Prévenir les clients avant une annonce</h3>
               <p>Vous modifiez une offre. Avec votre équipe, je reprends un contrat en cours. Nous vérifions ce qui change pour ce client, à quelle date et à qui il pourra s’adresser.</p>
@@ -158,6 +174,7 @@
           <details name="missions" data-picture="institution" id="mission-influence" data-key="influence">
             <summary>Défendre un projet auprès des élus</summary>
             <div class="answer">
+              <img class="mission-photo" src="assets/institution.webp" width="1100" height="734" alt="" loading="lazy" decoding="async">
               <p class="kicker">Affaires publiques et influence</p>
               <h3>Proposer un amendement à un projet de loi</h3>
               <p>Une disposition du projet de loi complique le travail de vos équipes. Je rédige avec vous une proposition de modification et repère les parlementaires qui suivent le texte.</p>
@@ -166,9 +183,10 @@
               <a class="example" href="amendements-projet-de-loi.html">Exemple · Des amendements défendus au Parlement</a>
             </div>
           </details>
-          <details name="missions" data-picture="tribune" id="mission-presse" data-key="presse">
+          <details name="missions" data-picture="pupitre" id="mission-presse" data-key="presse">
             <summary>Préparer une interview ou une tribune</summary>
             <div class="answer">
+              <img class="mission-photo" src="assets/mission-pupitre.webp" width="1440" height="960" alt="" loading="lazy" decoding="async">
               <p class="kicker">Relations presse et réputation</p>
               <h3>Votre première interview après une prise de fonction</h3>
               <p>Un journaliste vous demande quels engagements de votre prédécesseur vous comptez tenir. Nous reprenons ces engagements un par un pour distinguer ce qui est déjà décidé de ce qui reste en discussion.</p>
@@ -177,9 +195,10 @@
               <a class="example" href="prise-de-fonction-dirigeant.html">Exemple · Les premières interviews d’un dirigeant</a>
             </div>
           </details>
-          <details name="missions" data-picture="dossiers" id="mission-equipe" data-key="equipe">
+          <details name="missions" data-picture="diffusion" id="mission-equipe" data-key="equipe">
             <summary>Coordonner une campagne</summary>
             <div class="answer">
+              <img class="mission-photo" src="assets/mission-plan-diffusion.webp" width="1440" height="600" alt="" loading="lazy" decoding="async">
               <p class="kicker">Pilotage de projet</p>
               <h3>Organiser la diffusion d’une campagne dans plusieurs communes</h3>
               <p>Vous préparez une campagne pour le magazine municipal, le site de la mairie et la lettre d’information des associations. Je vérifie les dates de publication et les formats attendus dans chaque commune.</p>
