@@ -27,6 +27,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.59f79b503b67.css">
   <script defer src="portfolio.cce9e7d8347a.js"></script>
+  <link rel="stylesheet" href="mesure.a6edb8794e74.css">
+  <script defer src="mesure.5db1d9ca9475.js"></script>
 </head>
 <body class="case-page" id="haut">
 <a href="#dossier" class="skip">Aller au dossier</a>
@@ -41,6 +43,24 @@
   </div>
   <div class="reading" aria-hidden="true"></div>
 </header>
+<div id="ab-inline">
+  <aside class="ab-permission" id="ab-permission" aria-label="Vos préférences de mesure d’audience" tabindex="-1" hidden>
+    <div class="ab-inner">
+      <div>
+        <p class="ab-question">Pour améliorer ce site, puis-je compter vos clics et estimer le temps passé sur chaque page et rubrique&#8239;?</p>
+        <details><summary>Comment sont utilisées ces données&#8239;?</summary>
+          <p>Avec votre accord, je compte les pages vues, les rubriques parcourues, la dernière rubrique visible et les clics sur les liens et boutons, par type d’écran. Les cartes de chaleur regroupent ces chiffres. Je n’enregistre ni vos saisies ni vos déplacements de souris.</p>
+          <p>Les compteurs sont hébergés chez OVHcloud. Je consulte les 90 derniers jours. Un cookie mémorise votre réponse pendant 180 jours. Vous pouvez la modifier au bas de chaque page, dans «&#160;Mesure d’audience&#160;». Votre choix ne change rien à l’accès au site.</p>
+        </details>
+        <p data-ab-state hidden></p>
+      </div>
+      <div class="ab-choices">
+        <div class="ab-buttons"><button type="button" data-ab-value="no">Refuser</button><button type="button" data-ab-value="yes">Accepter</button></div>
+        <button type="button" class="ab-leave" data-ab-value="close">Fermer</button>
+      </div>
+    </div>
+  </aside>
+</div>
 <main class="work reading-case" id="dossier" tabindex="-1">
   <div class="wrap">
     <nav class="dossier-nav" aria-label="Navigation entre les réalisations">
@@ -83,9 +103,10 @@
     <a class="wordmark" href="/"><img src="assets/signature.svg" loading="lazy" width="611" height="84" alt="Arthur Blouin"></a>
     <span>Paris, France</span>
     <a href="https://fr.linkedin.com/in/arthur-blouin-652573188">LinkedIn</a>
-    <a href="/#mentions" id="open-legal">Mentions légales et confidentialité</a>
+    <div class="ab-foot-group"><a href="/#mentions" id="open-legal">Mentions légales et confidentialité</a><button type="button" class="ab-settings" aria-controls="ab-permission" id="ab-settings" hidden>Mesure d’audience</button></div>
     <a href="#haut">Haut de page <span aria-hidden="true">↑</span></a>
   </div>
+  <div id="ab-footer"></div>
 </footer>
 <section id="rendez-vous" aria-labelledby="book-title">
   <div class="book-shell">
